@@ -338,11 +338,11 @@
         <a
           href="{{ section.settings.slide_link_1 }}"
           class="hero__slide-link"
-          aria-label="Go to slide 1 destination"
+          aria-label="Shop The Classic Linen Collection - Crafted in European Linen"
           {%- if section.settings.slide_open_new_tab_1 -%}
             target="_blank" rel="noopener"
           {%- endif -%}
-        ></a>
+        ><span class="visually-hidden"><h1 class="hero__sr-h1">European Flax Linen Shirts for Men</h1>Crafted in European Linen - The Classic Collection</span></a>
       {%- endif -%}</div>
   {% endif %}
   {% if media_2 != 'none' %}
@@ -351,11 +351,11 @@
         <a
           href="{{ section.settings.slide_link_2 }}"
           class="hero__slide-link"
-          aria-label="Go to slide 2 destination"
+          aria-label="Shop The Modern Linen Collection - From Coffee to Dinner"
           {%- if section.settings.slide_open_new_tab_2 -%}
             target="_blank" rel="noopener"
           {%- endif -%}
-        ></a>
+        ><span class="visually-hidden">The Modern Collection - From Coffee to Dinner, 1 Shirt Your Whole Day</span></a>
       {%- endif -%}</div>
   {% endif %}
   {% if media_3 != 'none' %}
@@ -364,11 +364,11 @@
         <a
           href="{{ section.settings.slide_link_3 }}"
           class="hero__slide-link"
-          aria-label="Go to slide 3 destination"
+          aria-label="Explore All Linen Shirts - 100% European Flax Linen"
           {%- if section.settings.slide_open_new_tab_3 -%}
             target="_blank" rel="noopener"
           {%- endif -%}
-        ></a>
+        ><span class="visually-hidden">Explore All Linen Shirts - Effortless Luxury in 100% European Flax</span></a>
       {%- endif -%}</div>
   {% endif %}
   {% if media_4 != 'none' %}
@@ -377,11 +377,11 @@
         <a
           href="{{ section.settings.slide_link_4 }}"
           class="hero__slide-link"
-          aria-label="Go to slide 4 destination"
+          aria-label="Shop The Resort and Cuban Collar Collection"
           {%- if section.settings.slide_open_new_tab_4 -%}
             target="_blank" rel="noopener"
           {%- endif -%}
-        ></a>
+        ><span class="visually-hidden">The Cuban Collar Resort Collection - Relaxed Elegance</span></a>
       {%- endif -%}</div>
   {% endif %}
   {% if media_5 != 'none' %}
@@ -709,6 +709,25 @@
               data-indicator-index="{{ forloop.index0 }}"
             ></button>
           {% endfor %}
+          <button
+            type="button"
+            class="hero__pause-btn"
+            aria-label="Pause slideshow"
+            aria-pressed="false"
+            data-hero-pause
+          >
+            <span class="hero__pause-icon hero__pause-icon--pause" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="5" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="15" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </span>
+            <span class="hero__pause-icon hero__pause-icon--play" aria-hidden="true" style="display: none;">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </span>
+          </button>
         </div>
       {%- endif -%}
     {%- endif -%}
@@ -739,12 +758,27 @@
       const dots = hero.querySelectorAll('.hero__indicator-dot');
       const prevBtn = hero.querySelector('.hero__nav-arrow--prev');
       const nextBtn = hero.querySelector('.hero__nav-arrow--next');
+      const pauseBtn = hero.querySelector('[data-hero-pause]');
+      const pauseIcon = pauseBtn?.querySelector('.hero__pause-icon--pause');
+      const playIcon = pauseBtn?.querySelector('.hero__pause-icon--play');
       if (slides.length <= 1) return;
 
       let currentIndex = 0;
       let timer = null;
       const autoplay = {{ section.settings.autoplay | default: true }};
       const interval = {{ section.settings.slideshow_interval | default: 5 | times: 1000 }};
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isManuallyPaused = prefersReducedMotion;
+
+      function updatePauseButton() {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute('aria-pressed', isManuallyPaused ? 'true' : 'false');
+        pauseBtn.setAttribute('aria-label', isManuallyPaused ? 'Play slideshow' : 'Pause slideshow');
+        if (pauseIcon && playIcon) {
+          pauseIcon.style.display = isManuallyPaused ? 'none' : 'inline-flex';
+          playIcon.style.display = isManuallyPaused ? 'inline-flex' : 'none';
+        }
+      }
 
       function goToSlide(index) {
         if (index < 0) index = slides.length - 1;
@@ -765,7 +799,7 @@
       }
 
       function startTimer() {
-        if (!autoplay) return;
+        if (!autoplay || isManuallyPaused) return;
         stopTimer();
         timer = setInterval(() => {
           goToSlide(currentIndex + 1);
@@ -779,28 +813,45 @@
         }
       }
 
+      pauseBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        isManuallyPaused = !isManuallyPaused;
+        if (isManuallyPaused) {
+          stopTimer();
+        } else {
+          startTimer();
+        }
+        updatePauseButton();
+      });
+
       prevBtn?.addEventListener('click', (e) => {
         e.preventDefault();
         goToSlide(currentIndex - 1);
-        startTimer();
+        if (!isManuallyPaused) startTimer();
       });
 
       nextBtn?.addEventListener('click', (e) => {
         e.preventDefault();
         goToSlide(currentIndex + 1);
-        startTimer();
+        if (!isManuallyPaused) startTimer();
       });
 
       dots.forEach((dot, i) => {
         dot.addEventListener('click', (e) => {
           e.preventDefault();
           goToSlide(i);
-          startTimer();
+          if (!isManuallyPaused) startTimer();
         });
       });
 
       hero.addEventListener('mouseenter', stopTimer);
-      hero.addEventListener('mouseleave', startTimer);
+      hero.addEventListener('mouseleave', () => {
+        if (!isManuallyPaused) startTimer();
+      });
+      hero.addEventListener('focusin', stopTimer);
+      hero.addEventListener('focusout', () => {
+        if (!isManuallyPaused) startTimer();
+      });
 
       let touchStartX = 0;
       hero.addEventListener('touchstart', (e) => {
@@ -814,10 +865,13 @@
         } else if (touchEndX - touchStartX > 45) {
           goToSlide(currentIndex - 1);
         }
-        startTimer();
+        if (!isManuallyPaused) startTimer();
       }, { passive: true });
 
-      startTimer();
+      updatePauseButton();
+      if (!isManuallyPaused) {
+        startTimer();
+      }
 
       document.addEventListener('shopify:section:unload', (e) => {
         if (e.detail.sectionId === '{{ section.id }}') {
@@ -943,7 +997,7 @@
     height: 100%;
     width: 100%;
     object-fit: cover;
-    object-position: center center;
+    object-position: left center;
     overflow: hidden;
     position: absolute;
     inset: 0;
@@ -969,7 +1023,7 @@
     height: 100%;
   }
 
-  @media screen and (max-width: 749px) {
+  @media screen and (max-width: 989px), screen and (max-width: 1024px) and (orientation: portrait) {
     .hero__media-wrapper--desktop {
       display: none;
     }
@@ -1179,9 +1233,44 @@
     left: 50%;
     transform: translateX(-50%);
     display: flex;
+    align-items: center;
     gap: 8px;
     z-index: 50 !important;
     pointer-events: auto !important;
+  }
+
+  .hero__pause-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 6px;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero__pause-btn:hover,
+  .hero__pause-btn:focus-visible {
+    background: rgba(0, 0, 0, 0.75);
+    border-color: #ffffff;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .hero__pause-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
   }
 
   .hero__indicator-dot {

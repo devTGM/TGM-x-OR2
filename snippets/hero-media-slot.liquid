@@ -4,7 +4,7 @@
 {%- if media_type == 'image' and media_type_mobile == 'image' -%}
   <picture data-testid="hero-picture-{{ slot_num }}" class="hero__media">
     <source
-      media="(max-width: 749px)"
+      media="(max-width: 989px), (max-width: 1024px) and (orientation: portrait)"
       srcset="
         {%- for mobile_width in mobile_widths_array -%}
           {{ image_mobile | image_url: width: mobile_width }} {{ mobile_width }}w{% unless forloop.last %},{% endunless %}

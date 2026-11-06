@@ -26,10 +26,74 @@
 
   if request.page_type == 'product'
     assign og_type = 'product'
+    # F16: Fix Midnight Navy product SEO color mismatch if stale in admin
+    if product.handle contains 'midnight-navy' or product.title contains 'Midnight Navy'
+      if page_title contains 'Aegean Blue'
+        assign page_title = 'Midnight Navy Linen Shirt | 100% European Flax | On Repeat'
+        assign og_title = page_title
+      endif
+      if page_description contains 'Aegean Blue' or page_description contains 'aegean blue'
+        assign page_description = page_description | replace: 'Aegean Blue', 'Midnight Navy' | replace: 'aegean blue', 'midnight navy'
+        assign og_description = page_description
+      endif
+    endif
   elsif request.page_type == 'article'
     assign og_type = 'article'
   elsif request.page_type == 'password'
     assign og_url = request.origin
+  endif
+
+  # F15 & F19: Controlled fallback meta descriptions for key landing pages when blank
+  assign meta_description_fallback = page_description
+  if meta_description_fallback == blank
+    if request.page_type == 'index'
+      assign meta_description_fallback = 'Explore On Repeat linen shirts made with European flax, in Classic, Popover and Cuban collar styles. Discover colors, fit details and care guidance.'
+    elsif request.page_type == 'collection'
+      assign c_handle = collection.handle | downcase
+      if c_handle contains 'classic'
+        assign meta_description_fallback = 'Discover On Repeat Classic Linen Shirts made with 100% European flax. Timeless tailoring, breathable comfort, and enduring craftsmanship.'
+      elsif c_handle contains 'popover' or c_handle contains 'the-modern'
+        assign meta_description_fallback = 'Explore On Repeat Popover Linen Shirts crafted from pure European flax linen. Contemporary silhouette designed for effortless style.'
+      elsif c_handle contains 'cuban' or c_handle contains 'resort' or c_handle contains 'modern-1'
+        assign meta_description_fallback = 'Shop Cuban collar linen resort shirts by On Repeat. 100% European flax linen designed for relaxed elegance in any climate.'
+      elsif c_handle contains 'all'
+        assign meta_description_fallback = 'Shop the full collection of 100% European flax linen shirts by On Repeat. Crafted in Classic, Popover, and Cuban collar silhouettes.'
+      else
+        assign meta_description_fallback = collection.title | append: ' — Explore premium 100% European flax linen shirts by On Repeat.'
+      endif
+    elsif request.page_type == 'page'
+      assign p_handle = page.handle | downcase
+      if p_handle contains 'about'
+        assign meta_description_fallback = 'Learn about On Repeat’s commitment to pure European flax linen shirts, ethical craft, and timeless minimalist menswear.'
+      else
+        assign meta_description_fallback = page.title | append: ' — ON REPEAT Linen Shirts.'
+      endif
+    elsif request.page_type == 'policy'
+      assign pol_title = policy.title | downcase
+      if pol_title contains 'shipping'
+        assign meta_description_fallback = 'On Repeat shipping policy: Free pan-India delivery on all orders, 1–2 business days dispatch, signature keepsake packaging, and online tracking.'
+      elsif pol_title contains 'refund' or pol_title contains 'return'
+        assign meta_description_fallback = 'On Repeat return and exchange policy: 3-day request window from delivery for unworn shirts in original packaging.'
+      elsif pol_title contains 'terms'
+        assign meta_description_fallback = 'Read the terms of service and conditions for shopping 100% European flax linen shirts at On Repeat.'
+      elsif pol_title contains 'privacy'
+        assign meta_description_fallback = 'Read the privacy policy of On Repeat and learn how your personal information is protected.'
+      else
+        assign meta_description_fallback = policy.title | append: ' — ON REPEAT legal and policy details.'
+      endif
+    endif
+  endif
+
+  if meta_description_fallback != blank
+    assign og_description = meta_description_fallback
+  endif
+
+  # F18 & F19: Descriptive homepage title
+  if request.page_type == 'index'
+    if page_title == blank or page_title == shop.name
+      assign page_title = 'European Flax Linen Shirts for Men | On Repeat'
+      assign og_title = page_title
+    endif
   endif
 %}
 
@@ -54,22 +118,33 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if page_image -%}
+{%- liquid
+  assign share_img = page_image | default: settings.share_image
+-%}
+{%- if share_img != blank -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="http:{{ share_img | image_url: width: 1200 }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
+    content="https:{{ share_img | image_url: width: 1200 }}"
   >
   <meta
     property="og:image:width"
-    content="{{ page_image.width }}"
+    content="{{ share_img.width }}"
   >
   <meta
     property="og:image:height"
-    content="{{ page_image.height }}"
+    content="{{ share_img.height }}"
+  >
+  <meta
+    property="og:image:alt"
+    content="{{ share_img.alt | default: og_title | escape }}"
+  >
+  <meta
+    name="twitter:image"
+    content="https:{{ share_img | image_url: width: 1200 }}"
   >
 {%- endif -%}
 
@@ -115,9 +190,9 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if meta_description_fallback != blank %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ meta_description_fallback | escape }}"
   >
 {% endif %}

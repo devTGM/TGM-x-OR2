@@ -581,7 +581,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h1>Our Bestsellers</h1>",
+                "text": "<h2>Our Bestsellers</h2>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
@@ -1348,7 +1348,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h1><strong>Recommended For You</strong></h1>",
+            "text": "<h2><strong>Recommended For You</strong></h2>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",

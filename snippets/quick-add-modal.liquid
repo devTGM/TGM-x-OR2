@@ -28,13 +28,29 @@
     ></product-component>
 
     <p class="quick-add-modal__trust-strip">
-      Free Shipping &bull; 60-Day Returns &amp; Exchanges &bull; Ships in 24 Hours
+      Free Shipping &bull; 3-Day Returns &amp; Exchanges &bull; Dispatched in 1–2 Days
     </p>
     <div class="quick-add-modal__view-details">
       <a ref="viewDetailsLink" href="#" class="quick-add-modal__view-details-link">VIEW DETAILS &amp; OFFERS</a>
     </div>
   </dialog>
 </quick-add-dialog>
+
+<script>
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('.quick-add-modal__view-details-link');
+    if (!link) return;
+    const currentHref = link.getAttribute('href');
+    if (!currentHref || currentHref === '#' || currentHref.endsWith('#')) {
+      e.preventDefault();
+      const modal = link.closest('dialog');
+      const productLink = modal?.querySelector('a[href*="/products/"]');
+      if (productLink && productLink.href) {
+        window.location.href = productLink.href;
+      }
+    }
+  });
+</script>
 
 {% render 'product-media-container-styles' %}
 {% render 'quick-add-modal-styles' %}

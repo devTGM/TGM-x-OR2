@@ -109,7 +109,7 @@
         <div class="sorting-filter__options-inner">
           {% for option in results.sort_options %}
             <label
-              for="sort-option-{{ option.value }}-{{ section_id }}"
+              for="sort-option-{{ option.value }}-{{ section_id }}{% if suffix != blank %}-{{ suffix }}{% endif %}"
             >
               <div
                 class="sorting-filter__option"
@@ -120,7 +120,7 @@
                 <input
                   type="radio"
                   name="sort_by"
-                  id="sort-option-{{ option.value }}-{{ section_id }}"
+                  id="sort-option-{{ option.value }}-{{ section_id }}{% if suffix != blank %}-{{ suffix }}{% endif %}"
                   {% if suffix != blank %}
                     form="FacetFiltersForm--{{ section_id }}-{{ suffix }}"
                   {% endif %}

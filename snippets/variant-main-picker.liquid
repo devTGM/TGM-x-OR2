@@ -395,16 +395,16 @@
       <div class="size-guide-modal__body">
         <!-- Panel 1: Size Chart Table -->
         <div class="size-guide-panel size-guide-panel--chart" role="tabpanel">
-          <p class="size-guide-modal__tip">Measurements are in inches. Regular Fit. Shirt laid flat.</p>
-          <div class="size-guide-modal__table-wrapper">
+          <p class="size-guide-modal__tip">Measurements are in inches. Regular Fit (Tailored Silhouette). Shirt laid flat.</p>
+          <div class="size-guide-modal__table-wrapper" tabindex="0" role="region" aria-label="Size chart measurements table">
             <table class="size-guide-table">
               <thead>
                 <tr>
-                  <th>Size</th>
-                  <th>Chest (A)</th>
-                  <th>Length (B)</th>
-                  <th>Shoulder (C)</th>
-                  <th>Sleeve (D)</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Chest (A)</th>
+                  <th scope="col">Length (B)</th>
+                  <th scope="col">Shoulder (C)</th>
+                  <th scope="col">Sleeve (D)</th>
                 </tr>
               </thead>
               <tbody>
@@ -412,7 +412,17 @@
                 <tr><td>M</td><td>40 - 42"</td><td>29.0"</td><td>18.0"</td><td>25.5"</td></tr>
                 <tr><td>L</td><td>42 - 44"</td><td>29.5"</td><td>18.5"</td><td>26.0"</td></tr>
                 <tr><td>XL</td><td>44 - 46"</td><td>30.0"</td><td>19.0"</td><td>26.5"</td></tr>
-                <tr><td>XXL</td><td>46 - 48"</td><td>30.5"</td><td>19.5"</td><td>27.0"</td></tr>
+                {%- liquid
+                  assign has_xxl_variant = false
+                  for v in product.variants
+                    if v.title contains 'XXL' or v.option1 == 'XXL' or v.option2 == 'XXL'
+                      assign has_xxl_variant = true
+                    endif
+                  endfor
+                -%}
+                {%- if has_xxl_variant -%}
+                  <tr><td>XXL</td><td>46 - 48"</td><td>30.5"</td><td>19.5"</td><td>27.0"</td></tr>
+                {%- endif -%}
               </tbody>
             </table>
           </div>

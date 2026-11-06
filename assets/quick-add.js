@@ -172,6 +172,11 @@ export class QuickAddComponent extends Component {
     const dialogComponent = document.getElementById('quick-add-dialog');
     if (!(dialogComponent instanceof QuickAddDialog)) return;
 
+    const detailsLink = dialogComponent.querySelector('.quick-add-modal__view-details-link');
+    if (detailsLink && this.productPageUrl) {
+      detailsLink.href = this.productPageUrl;
+    }
+
     this.#stayVisibleUntilDialogCloses(dialogComponent);
 
     dialogComponent.showDialog();
@@ -419,8 +424,20 @@ if (!customElements.get('quick-add-dialog')) {
     }
   };
 
-  const getProductUrl = (quickAdd) => {
-    const url = quickAdd?.productPageUrl || '';
+  const getProductUrl = (quickAdd, data) => {
+    let url = quickAdd?.productPageUrl || quickAdd?.dataset?.productUrl || '';
+
+    if (!url && data?.url) {
+      url = data.url;
+    }
+    if (!url && data?.handle) {
+      url = `/products/${data.handle}`;
+    }
+    if (!url && quickAdd) {
+      const card = quickAdd.closest('.product-card, [data-product-card], article, div');
+      const cardLink = card?.querySelector('a[href*="/products/"]');
+      if (cardLink) url = cardLink.getAttribute('href') || '';
+    }
 
     if (!url) return '';
 
@@ -831,21 +848,7 @@ if (!customElements.get('quick-add-dialog')) {
             SELECT SIZE &amp; FIT
           </div>
 
-          <div class="or-mqa-sizes">
-
-            ${SIZES.map(
-              (size) => `
-                <button
-                  type="button"
-                  class="or-mqa-size"
-                  data-size="${size}"
-                >
-                  ${size}
-                </button>
-              `
-            ).join('')}
-
-          </div>
+          <div class="or-mqa-sizes"></div>
 
           <div class="or-mqa-fit-wrap">
 
@@ -868,8 +871,8 @@ if (!customElements.get('quick-add-dialog')) {
           </button>
 
           <div class="or-mqa-meta">
-            Free Shipping • 60-Day Returns &
-            Exchanges • Ships in 24 Hours
+            Free Shipping • 3-Day Returns &amp;
+            Exchanges • Dispatched in 1–2 Days
           </div>
 
           <a
@@ -1053,6 +1056,10 @@ if (!customElements.get('quick-add-dialog')) {
     } else {
       setError('');
     }
+
+    if (details && productUrl) {
+      details.href = selectedVariant?.id ? `${productUrl}?variant=${selectedVariant.id}` : productUrl;
+    }
   };
 
   const open = (
@@ -1063,7 +1070,7 @@ if (!customElements.get('quick-add-dialog')) {
     product = data;
 
     productUrl =
-      getProductUrl(quickAdd);
+      getProductUrl(quickAdd, data);
 
     selectedSize = '';
     selectedFit = 'Regular';

@@ -31,6 +31,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--gap-sm, 8px);
     font-size: var(--font-size--body-md);
     font-weight: 500;
     margin-block: var(--margin-sm) var(--margin-xs);
@@ -43,6 +44,10 @@
 
     @media screen and (max-width: 749px) {
       margin-block: var(--margin-lg) var(--margin-sm);
+    }
+
+    @media screen and (max-width: 360px) {
+      letter-spacing: normal;
     }
   }
 
@@ -511,6 +516,9 @@
     transition: opacity var(--animation-speed-medium) var(--animation-easing);
     padding: 0;
     margin-left: var(--margin-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: max-content;
 
     &:hover {
       opacity: 1;

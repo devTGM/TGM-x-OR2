@@ -345,10 +345,15 @@
 
           <div class="or-newsletter-field">
 
+            <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">
+              {{ 'general.newsletter.email' | t | default: 'Email address' }}
+            </label>
             <input
+              id="NewsletterEmail-{{ section.id }}"
               type="email"
               name="contact[email]"
               placeholder="{{ section.settings.email_placeholder }}"
+              aria-label="{{ section.settings.email_placeholder | default: 'Your email address' }}"
               required
               autocomplete="email"
             >

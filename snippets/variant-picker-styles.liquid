@@ -673,15 +673,60 @@
 
   .size-guide-modal__table-wrapper {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border-radius: 8px;
     border: 1px solid #EEEEEE;
+    position: relative;
+    background:
+      linear-gradient(to right, #FFFFFF 30%, rgba(255, 255, 255, 0)),
+      linear-gradient(to right, rgba(255, 255, 255, 0), #FFFFFF 70%) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0)),
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0)) 100% 0;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  .size-guide-modal__table-wrapper:focus-visible {
+    outline: 2px solid #1C1C1C;
+    outline-offset: 2px;
   }
 
   .size-guide-table {
     width: 100%;
-    border-collapse: collapse;
+    min-width: 320px;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 13.5px;
     text-align: center;
+  }
+
+  /* Sticky first column for Size context */
+  .size-guide-table th:first-child,
+  .size-guide-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: #FFFFFF;
+    font-weight: 600;
+    border-right: 1px solid #EEEEEE;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.03);
+  }
+
+  .size-guide-table th:first-child {
+    background-color: #F8F8F8;
+    z-index: 3;
+  }
+
+  .size-guide-table tbody tr:hover td:first-child {
+    background-color: #FAFAFA;
+  }
+
+  .size-guide-modal__size-unavailable {
+    display: block;
+    font-size: 10px;
+    font-weight: normal;
+    color: #888888;
   }
 
   .size-guide-table th {

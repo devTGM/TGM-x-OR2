@@ -742,7 +742,7 @@
                                 {% if s_title != blank %}data-product-title="{{ s_title | escape }}"{% endif %}
                                 {% if s_variant_id != blank %}data-variant-id="{{ s_variant_id }}"{% endif %}
                                 {% if s_price != blank %}data-product-price="{{ s_price }}"{% endif %}
-                                role="listitem"
+                                {% if is_selected %}aria-current="page"{% endif %}
                               >
                                 <span class="tabbed-swatch-ring">
                                   <span class="tabbed-swatch-inner" style="background-color: {{ s_hex }};"></span>
