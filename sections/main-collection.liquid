@@ -34,6 +34,7 @@
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
+{% if template.suffix == blank %}<h1 class="visually-hidden">{{ collection.title }}</h1>{% endif %}
 {% # theme-check-disable-next-line UnknownFilter %}
 <collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
   <results-list
