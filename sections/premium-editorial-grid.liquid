@@ -484,7 +484,7 @@
 
 
 
-    height: {{ section.settings.desktop_height }}px;
+    height: min({{ section.settings.desktop_height }}px, (100vw - 88px) * 0.5357);
 
 
 
