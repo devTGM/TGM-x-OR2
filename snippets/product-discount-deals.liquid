@@ -12,9 +12,9 @@
     </div>
     <div class="luxury-deals__nav">
       <div class="luxury-deals__dots" data-deals-dots>
-        <button type="button" class="luxury-deals__dot-btn is-active" data-dot="0" aria-label="Offer 1 of 3"></button>
-        <button type="button" class="luxury-deals__dot-btn" data-dot="1" aria-label="Offer 2 of 3"></button>
-        <button type="button" class="luxury-deals__dot-btn" data-dot="2" aria-label="Offer 3 of 3"></button>
+        <button type="button" class="luxury-deals__dot-btn is-active" data-dot="0" aria-label="Offer 1 of 2"></button>
+        <button type="button" class="luxury-deals__dot-btn" data-dot="1" aria-label="Offer 2 of 2"></button>
+        {% comment %}<button type="button" class="luxury-deals__dot-btn" data-dot="2" aria-label="Offer 3 of 3"></button>{% endcomment %}
       </div>
       <div class="luxury-deals__arrows">
         <button
@@ -80,6 +80,7 @@
     </div>
 
     <!-- Deal 3 -->
+    {% comment %}
     <div class="luxury-deal-card" data-card-index="2">
       <div class="luxury-deal-card__header">
         <span class="luxury-deal-card__tag">PREPAID BENEFIT</span>
@@ -102,6 +103,7 @@
         Pay online and get ₹200 off automatically at checkout, plus free shipping pan-India.
       </p>
     </div>
+    {% endcomment %}
   </div>
 
   <div class="luxury-deals__toast" data-deals-toast aria-live="polite">Code copied to clipboard!</div>
