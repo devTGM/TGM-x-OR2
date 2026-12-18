@@ -30,6 +30,7 @@
     {% endif %}
 
     {{ content_for_header }}
+    <style id="or-fixes-dec18">#MainContent > div.shopify-policy__container{padding-top:calc(var(--header-height,67px) + 40px)!important}theme-drawer dialog.theme-drawer__dialog{z-index:100!important}.predictive-search-form__header-inner input.search-input{padding-inline-start:48px!important}.predictive-search__close-modal-button .svg-wrapper,.predictive-search__close-modal-button svg{width:16px!important;height:16px!important;flex:0 0 16px}body.template-collection:not(:has(#MainContent > .shopify-section:first-child img)) #header-component .header__row{color:#1C1C1C!important;--color-foreground:#1C1C1C!important}body.template-collection:not(:has(#MainContent > .shopify-section:first-child img)) #header-component .header__row :is(a,button,span,svg){color:#1C1C1C!important}body.template-collection:not(:has(#MainContent > .shopify-section:first-child img)) #header-component .header__row img{filter:none!important}</style>
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }} template-{{ template.name }}">
