@@ -56,8 +56,7 @@
         {% sections 'footer-group' %}
       </footer>
     </div>
-    <script>document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.size-guide-trigger')) return; document.querySelectorAll('dialog.size-guide-modal').forEach(function (d) { if (d.parentElement !== document.body) document.body.appendChild(d); }); }, true);</script>
-
+<script>document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.size-guide-trigger'); if (!t) return; var c = t; while (c && !c.querySelector('dialog.size-guide-modal')) c = c.parentElement; var d = c ? c.querySelector('dialog.size-guide-modal') : document.querySelector('dialog.size-guide-modal'); if (!d) return; e.preventDefault(); e.stopImmediatePropagation(); document.body.appendChild(d); d.showModal(); }, true);</script>
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     <script>
