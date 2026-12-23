@@ -709,25 +709,6 @@
               data-indicator-index="{{ forloop.index0 }}"
             ></button>
           {% endfor %}
-          <button
-            type="button"
-            class="hero__pause-btn"
-            aria-label="Pause slideshow"
-            aria-pressed="false"
-            data-hero-pause
-          >
-            <span class="hero__pause-icon hero__pause-icon--pause" aria-hidden="true">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="5" y="4" width="4" height="16" rx="1"></rect>
-                <rect x="15" y="4" width="4" height="16" rx="1"></rect>
-              </svg>
-            </span>
-            <span class="hero__pause-icon hero__pause-icon--play" aria-hidden="true" style="display: none;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-            </span>
-          </button>
         </div>
       {%- endif -%}
     {%- endif -%}
