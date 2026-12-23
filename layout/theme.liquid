@@ -56,6 +56,7 @@
         {% sections 'footer-group' %}
       </footer>
     </div>
+    <script>document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.size-guide-trigger')) return; document.querySelectorAll('dialog.size-guide-modal').forEach(function (d) { if (d.parentElement !== document.body) document.body.appendChild(d); }); }, true);</script>
 
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
