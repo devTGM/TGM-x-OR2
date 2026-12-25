@@ -123,7 +123,7 @@
         "media_type_6_mobile": "image",
         "slide_link_1": "shopify://collections/the-classic",
         "slide_open_new_tab_1": false,
-        "slide_link_2": "shopify://collections/the-modern",
+        "slide_link_2": "shopify://collections/the-resort",
         "slide_open_new_tab_2": false,
         "slide_link_3": "shopify://collections/all-of-on-repeat",
         "slide_open_new_tab_3": false,
@@ -1028,7 +1028,7 @@
             "heading": "The Resort",
             "description": "",
             "button_text": "Shop Now",
-            "link": "shopify://collections/the-modern",
+            "link": "shopify://collections/the-resort",
             "overlay_opacity": 20,
             "text_alignment": "left",
             "content_left": 10,
@@ -1111,7 +1111,7 @@
             "heading": "",
             "description": "",
             "button_text": "EFFORTLESSLY LIGHT. DISTINCTLY YOU",
-            "link": "shopify://collections/the-modern",
+            "link": "shopify://collections/the-resort",
             "text_alignment": "left",
             "overlay_opacity": 15
           }
@@ -1273,9 +1273,9 @@
         "collection_tab_fTtezd": {
           "type": "collection_tab",
           "settings": {
-            "collection": "the-modern",
+            "collection": "the-resort",
             "tab_label": "THE RESORT",
-            "custom_link": "shopify://collections/the-modern"
+            "custom_link": "shopify://collections/the-resort"
           }
         },
         "collection_tab_Gcb9Bq": {
@@ -2092,7 +2092,7 @@
       "disabled": true,
       "name": "t:names.product_list",
       "settings": {
-        "collection": "the-modern",
+        "collection": "the-resort",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 8,
