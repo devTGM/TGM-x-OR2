@@ -127,7 +127,7 @@
         "slide_open_new_tab_2": false,
         "slide_link_3": "shopify://collections/all-of-on-repeat",
         "slide_open_new_tab_3": false,
-        "slide_link_4": "shopify://collections/the-modern-1",
+        "slide_link_4": "shopify://collections/the-modern",
         "slide_open_new_tab_4": false,
         "slide_link_5": "",
         "slide_open_new_tab_5": false,
@@ -1012,7 +1012,7 @@
             "heading": "The Modern",
             "description": "",
             "button_text": "Shop Now",
-            "link": "shopify://collections/the-modern-1",
+            "link": "shopify://collections/the-modern",
             "overlay_opacity": 10,
             "text_alignment": "left",
             "content_left": 10,
@@ -1127,7 +1127,7 @@
             "heading": "",
             "description": "",
             "button_text": "ESCAPE IN EFFORTLESS STYLE",
-            "link": "shopify://collections/the-modern-1",
+            "link": "shopify://collections/the-modern",
             "text_alignment": "left",
             "overlay_opacity": 35
           }
@@ -1281,9 +1281,9 @@
         "collection_tab_Gcb9Bq": {
           "type": "collection_tab",
           "settings": {
-            "collection": "the-modern-1",
+            "collection": "the-modern",
             "tab_label": "THE MODERN",
-            "custom_link": "shopify://collections/the-modern-1"
+            "custom_link": "shopify://collections/the-modern"
           }
         },
         "collection_tab_FMX7Tm": {
@@ -1799,7 +1799,7 @@
       "disabled": true,
       "name": "t:names.product_list",
       "settings": {
-        "collection": "the-modern-1",
+        "collection": "the-modern",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 8,
